@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+server/instance/
+*.db
+
+# Node
+node_modules/
+dist/
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+
+# 日志 / 临时
+*.log

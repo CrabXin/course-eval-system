@@ -1,0 +1,33 @@
+/**
+ * 用户状态管理（Pinia）
+ * 保存登录用户信息与 token，提供登录/登出方法。
+ */
+import { defineStore } from 'pinia'
+import api from '../api'
+
+export const useUserStore = defineStore('user', {
+  state: () => ({
+    token: localStorage.getItem('token') || '',
+    user: JSON.parse(localStorage.getItem('user') || 'null'),
+  }),
+  getters: {
+    isLoggedIn: (state) => !!state.token,
+    role: (state) => state.user?.role || '',
+  },
+  actions: {
+    async login(username, password) {
+      const data = await api.post('/auth/login', { username, password })
+      this.token = data.token
+      this.user = data.user
+      localStorage.setItem('token', data.token)
+      localStorage.setItem('user', JSON.stringify(data.user))
+      return data.user
+    },
+    logout() {
+      this.token = ''
+      this.user = null
+      localStorage.removeItem('token')
+      localStorage.removeItem('user')
+    },
+  },
+})
